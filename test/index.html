@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>首页 - 登录注册示例</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="home-card">
+    <h1>欢迎</h1>
+    <p id="welcome-text">请登录或注册</p>
+    <div id="guest-links" class="home-links">
+      <a href="login.html" class="primary">登录</a>
+      <a href="register.html" class="secondary">注册</a>
+    </div>
+    <div id="user-actions" style="display: none;">
+      <p style="margin-bottom: 16px;">你已登录为：<strong id="current-username"></strong></p>
+      <button type="button" class="btn-logout" id="btn-logout">退出登录</button>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const current = getCurrentUser();
+      const guestLinks = document.getElementById('guest-links');
+      const userActions = document.getElementById('user-actions');
+      const welcomeText = document.getElementById('welcome-text');
+      const usernameEl = document.getElementById('current-username');
+      const btnLogout = document.getElementById('btn-logout');
+
+      if (current) {
+        guestLinks.style.display = 'none';
+        userActions.style.display = 'block';
+        welcomeText.textContent = '你好，' + current.username + '！';
+        if (usernameEl) usernameEl.textContent = current.username;
+      }
+
+      btnLogout.addEventListener('click', function () {
+        logout();
+        window.location.reload();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 - 多页示例</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <h1 class="auth-title">注册</h1>
+      <p class="auth-subtitle">创建新账号</p>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="username">用户名</label>
+          <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="email">邮箱</label>
+          <input type="email" id="email" name="email" placeholder="请输入邮箱" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" name="password" placeholder="请输入密码" autocomplete="new-password" required />
+        </div>
+        <button type="submit" class="btn-primary">注册</button>
+        <div id="message"></div>
+      </form>
+
+      <div class="link-row">
+        已有账号？<a href="login.html">去登录</a>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('register-form');
+      const messageEl = document.getElementById('message');
+
+      function showMessage(text, isError) {
+        messageEl.innerHTML = '<div class="msg ' + (isError ? 'msg-error' : 'msg-success') + '">' + text + '</div>';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!username || !email || !password) {
+          showMessage('请完整填写用户名、邮箱和密码', true);
+          return;
+        }
+
+        const result = register(username, email, password);
+        if (result.ok) {
+          showMessage('注册成功，正在跳转到登录页...', false);
+          setTimeout(function () {
+            window.location.href = 'login.html';
+          }, 800);
+        } else {
+          showMessage(result.message || '注册失败', true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
