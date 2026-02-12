@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 from .database import Base, engine
 from . import models
@@ -10,10 +11,12 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Blog API")
 
-# Vue 前端一般跑在 5173 端口（Vite 默认）
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    # Docker 前端容器通过 8080 暴露到宿主机
+    "http://localhost:8080",
+    "http://127.0.0.1:8080",
 ]
 
 app.add_middleware(
@@ -31,3 +34,6 @@ app.include_router(auth_router.router)
 def health_check():
     return {"status": "ok"}
 
+@app.get("/", response_class=HTMLResponse)
+def read_root():
+    return "<h1>Backend is running</h1>"

@@ -24,6 +24,13 @@ def register(user_in: schemas.UserCreate, db: Session = Depends(get_db)):
     if db.query(models.User).filter(models.User.email == user_in.email).first():
         raise HTTPException(status_code=400, detail="邮箱已注册")
 
+    # 密码规则：至少 6 位，只能包含数字或字母
+    if len(user_in.password) < 6 or not user_in.password.isalnum():
+        raise HTTPException(
+            status_code=400,
+            detail="密码需至少 6 位且仅包含数字或字母",
+        )
+
     user = models.User(
         username=user_in.username,
         email=user_in.email,

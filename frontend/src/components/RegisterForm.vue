@@ -14,9 +14,17 @@ const usernameError = ref('')
 const emailError = ref('')
 const message = ref('')
 
+// 密码规则：至少 6 位，只能包含数字或字母
+const passwordPattern = /^[A-Za-z0-9]{6,}$/
+
 const onSubmit = async () => {
   if (!username.value || !email.value || !password.value) {
     error.value = '请完整填写用户名、邮箱和密码'
+    return
+  }
+
+  if (!passwordPattern.test(password.value)) {
+    error.value = '密码需至少 6 位且仅包含数字或字母'
     return
   }
   error.value = ''
